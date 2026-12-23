@@ -1,6 +1,0 @@
-{% extends "base.html" %}{% block body %}
-<div class="box"><h2>SkillBaaz Login</h2>
-<button type="button" onclick="id_.type='email';id_.placeholder='Email';id_._o=0;tr()">Email</button><button type="button" onclick="id_.type='tel';id_.placeholder='Phone number';id_._o=0;tr()">Phone</button><button type="button" onclick="alert('Facebook login coming soon / जल्द आएगा')">Facebook</button>
-<form method="post"><input type="hidden" name="_csrf" value="{{ csrf() }}"><input id="id_" name="id" type="email" placeholder="Email" required><input type="password" name="password" placeholder="Password" required><button>Login</button></form>
-<p><a href="/signup">Naya account banao</a></p></div>
-{% endblock %}

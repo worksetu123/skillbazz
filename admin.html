@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h2>Members ({{ users|length }})</h2><div class="wrap"><table><tr><th>Naam</th><th>Email</th><th>Phone</th><th>Skill</th></tr>{% for u in users %}<tr><td>{{u.name}}</td><td>{{u.email}}</td><td>{{u.phone or ''}}</td><td>{{u.skill}}</td></tr>{% endfor %}</table></div>
+<h2>Orders ({{ orders|length }})</h2><div class="wrap"><table>{% for o in orders %}<tr><td>{{o.name}}<br>{{o.email}}</td><td>{{o.service}}, {{o.plan}}<br>{{o.details}}</td><td>{% if o.status=='done' %}Done{% else %}<form method="post" action="/admin/done/{{o.id}}"><input type="hidden" name="_csrf" value="{{ csrf() }}"><button>Done</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+<h2>Ratings</h2>{% for r in ratings %}<div class="card">{{ r.stars }} ★ {{ r.name }}: {{ r.text }}</div>{% endfor %}
+<form method="post" action="/logout"><input type="hidden" name="_csrf" value="{{ csrf() }}"><button>Logout</button></form>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<div class="box"><h2>Sign up</h2><form method="post"><input type="hidden" name="_csrf" value="{{ csrf() }}"><input name="name" placeholder="Naam" required><input type="email" name="email" placeholder="Email" required><input type="tel" name="phone" maxlength="10" placeholder="Phone (optional)"><input name="skill" placeholder="Aapki skill"><input type="password" name="password" minlength="8" placeholder="Password (8+)" required>
+<label><input type="checkbox" name="agree" value="1" required> <span class="hi">मैं <a href="/terms">शर्तें</a> और <a href="/privacy">प्राइवेसी पॉलिसी</a> मानता हूँ। मेरी उम्र 18+ है या माता-पिता की सहमति है।</span><span class="en">I accept the <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>. I am 18+ or have parental consent.</span></label><button>Account banao</button></form><a href="/login">Login</a></div>
+{% endblock %}

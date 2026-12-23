@@ -1,0 +1,92 @@
+<!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SkillBaaz</title>
+<meta name="claude:search" content="SkillBaaz is a prototype site for a skill community for small businesses and creators. Visitors pick a service card that flies down the page, and can leave a star rating. Animated, Hindi and English.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--f:#ab9ac4;--ink:#1c1a1f;--cream:#f0e8e0;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:border-box;margin:0}
+body{font:16px/1.6 Inter,sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+h1,h2,h3,.d{font-family:'Archivo Black',Impact,sans-serif;line-height:1.1;font-weight:400}
+section{position:relative;padding:60px 6vw}button{font:inherit;cursor:pointer;border:0;border-radius:40px;padding:10px 20px;background:var(--ink);color:#fff}
+#hero,#in{background:var(--f);transition:background .6s}
+#hero{height:100vh;min-height:620px;padding:0;text-align:center;overflow:hidden}
+#rv{position:absolute;inset:0;clip-path:circle(0 at 50% 40%)}
+#lang{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top,0px));z-index:9}
+#brand{position:absolute;left:16px;top:20px;z-index:2}
+#arc{position:absolute;left:50%;top:40%;perspective:900px;touch-action:pan-y}
+.card{position:absolute;width:190px;height:360px;margin:-180px -95px;border-radius:14px;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;text-align:center;box-shadow:0 20px 34px #281c3c55;border-block:18px dashed #fff8;transition:transform .7s cubic-bezier(.25,.75,.2,1),opacity .5s}
+.card i{font-size:74px;font-style:normal}
+#ttl{position:absolute;left:0;right:0;bottom:120px;font-size:clamp(28px,8vw,80px);padding:0 10px}
+#ttl span{display:inline-block;white-space:pre;animation:up .6s both cubic-bezier(.22,1,.36,1)}@keyframes up{from{transform:translateY(100%);opacity:0}}
+#nav{position:absolute;left:0;right:0;bottom:50px;display:flex;gap:10px;justify-content:center}
+#in{min-height:260vh;padding-top:0}#pin{position:sticky;top:0;height:100vh;display:grid;place-items:center;align-content:center;gap:24px;text-align:center}
+#flip{width:190px;height:360px;position:relative;z-index:2}#flip .card{left:95px;top:180px;transition:transform .7s}
+.bit{position:absolute;font-size:34px;left:50%;top:50%}
+#step{max-width:380px;background:#fffc;border-radius:16px;padding:16px;min-height:110px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:24px}
+.tile{background:#fff;border-radius:16px;padding:20px;border-top:12px solid;transition:transform .4s}.tile.on{transform:translateY(-12px) scale(1.04);box-shadow:0 18px 30px #0002}
+#stars button{background:none;color:#b8aea4;font-size:40px;padding:0 4px}#stars button.on{color:#e8920c}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;border:1px solid #c9bfb5;border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+.box{max-width:520px}.rev{background:#fff;border-radius:12px;padding:14px;margin-top:10px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<section id="hero"><div id="rv"></div><b id="brand" class="d">SkillBaaz</b><button id="lang"></button>
+<div id="arc"></div><h1 id="ttl" aria-live="polite"></h1>
+<div id="nav"><button id="prev" aria-label="Previous">←</button><button id="go"></button><button id="next" aria-label="Next">→</button></div></section>
+<section id="in"><div id="pin"><h2 data-k="inside"></h2><div id="flip"></div><div id="step"></div></div></section>
+<section id="shop"><h2 data-k="shop"></h2><div class="grid" id="grid"></div></section>
+<section id="trust"><h2 data-k="trust"></h2><div class="grid" id="tg"></div></section>
+<section id="rate"><div class="box"><h2 data-k="rate"></h2><p id="avg"></p>
+<div id="stars" role="group" aria-label="Rating"></div><input id="nm" maxlength="40"><select id="sv"></select><textarea id="tx" maxlength="300" rows="3"></textarea>
+<button id="send"></button><p id="msg" role="status"></p><div id="list"></div></div></section>
+<section id="acc"><div class="box">{% for m in get_flashed_messages() %}<p>{{ m }}</p>{% endfor %}
+<h2>Order</h2><form id="order" method="post" action="/order"><input type="hidden" name="_csrf" value="{{ csrf() }}">
+<select name="service"><option>Editing</option><option>Promotion</option><option>Web Development</option></select>
+<select name="plan"><option>Subscription</option><option>Pay per work</option></select>
+<textarea name="details" maxlength="500" placeholder="Work details / काम की जानकारी"></textarea><button>Order</button></form>
+<form method="post" action="/logout"><input type="hidden" name="_csrf" value="{{ csrf() }}"><p><button>Logout</button></p></form>
+<form method="post" action="/delete-account" onsubmit="return confirm('Delete account? / अकाउंट हटाएँ?')"><input type="hidden" name="_csrf" value="{{ csrf() }}"><button>Delete account</button></form>
+<p><a href="/terms">Terms</a> <a href="/privacy">Privacy</a></p></div></section>
+<script>
+const S=[['🎬','#d1ad6c','एडिटिंग','Editing','रील, यूट्यूब और ऐड वीडियो','Reels, YouTube and ad videos'],
+['📣','#d396a7','प्रमोशन','Promotion','विज्ञापन और सोशल मीडिया','Ads and social media'],
+['💻','#94bdb4','वेब डेवलपमेंट','Web Development','बिज़नेस की वेबसाइट','Websites for businesses'],
+['🎨','#ab9ac4','ब्रांडिंग','Branding','लोगो, पोस्टर और पहचान','Logo, posters and identity'],
+['🤝','#b79474','कम्युनिटी','Community','सीखो, जुड़ो, काम पाओ','Learn, join, get work']];
+const T={hi:{inside:'अंदर क्या है',shop:'हमारी सर्विस',trust:'भरोसा कैसे बनाएँगे',rate:'रेटिंग दो',go:'इसे चुनो',send:'रेटिंग भेजो',nm:'आपका नाम',tx:'अपना अनुभव लिखो',none:'अभी कोई रेटिंग नहीं। पहली रेटिंग आप दो।',need:'नाम भरो और स्टार चुनो।',ok:'रेटिंग जुड़ गई।',demo:' (डेमो: सिर्फ़ इस फ़ोन पर सेव)',
+steps:['आप अपना काम बताते हो।','कीमत पहले तय होती है: सब्सक्रिप्शन या हर काम के हिसाब से।','कम्युनिटी का स्किल वाला मेंबर काम करता है।','आप काम देखकर रेटिंग देते हो।'],
+tr:[['साफ़ कीमत','काम शुरू होने से पहले कीमत बताई जाएगी।'],['असली रेटिंग','कोई नकली रिव्यू नहीं।'],['डेटा सुरक्षा','आपका डेटा बेचा नहीं जाएगा।'],['शिकायत सुनवाई','हर शिकायत के लिए एक तय संपर्क होगा।']]},
+en:{inside:'What’s inside',shop:'Our services',trust:'How we earn your trust',rate:'Rate us',go:'Pick this',send:'Send rating',nm:'Your name',tx:'Share your experience',none:'No ratings yet. Be the first.',need:'Enter your name and pick stars.',ok:'Rating added.',demo:' (demo: saved on this phone only)',
+steps:['You tell us the work.','Price is agreed first: subscription or pay per work.','A skilled community member does the work.','You check it and rate it.'],
+tr:[['Clear price','You see the price before work starts.'],['Real ratings','No fake reviews.'],['Data safety','Your data is not sold.'],['Complaints','A named contact for every complaint.']]}};
+const $=id=>document.getElementById(id);const C='{{ csrf() }}';let L=localStorage.lang||'hi',at=0,stars=0,step=-1,R={{ ratings|tojson }};
+const nm=i=>S[i][L=='hi'?2:3],ds=i=>S[i][L=='hi'?4:5],mod=n=>(n%5+5)%5;
+const card=i=>`<i>${S[i][0]}</i><h3>${nm(i)}</h3><small>SkillBaaz</small>`;
+S.forEach((s,i)=>{const c=document.createElement('div');c.className='card';c.style.background=s[1];c.onclick=()=>{let k=mod(i-mod(at)+2)-2;move(k)};$('arc').append(c)});
+function arc(){[...$('arc').children].forEach((c,i)=>{const k=mod(i-mod(at)+2)-2,a=Math.abs(k),w=Math.min(innerWidth/720,1);
+c.style.transform=`translate3d(${k*230*w+k*20}px,${a*28}px,${-a*90}px) rotate(${k*5}deg) rotateY(${k*-20}deg)`;c.style.zIndex=5-a;c.innerHTML=card(i)})}
+function title(){$('ttl').innerHTML=[...new Intl.Segmenter().segment(nm(mod(at)))].map((g,j)=>`<span style="animation-delay:${j*30}ms">${g.segment}</span>`).join('')}
+function move(k){if(!k)return;at+=k;const i=mod(at),col=S[i][1],r=$('rv');r.style.background=col;
+r.animate([{clipPath:'circle(0 at 50% 40%)'},{clipPath:'circle(150% at 50% 40%)'}],{duration:500,easing:'ease-out'}).onfinish=()=>document.documentElement.style.setProperty('--f',S[mod(at)][1]);
+arc();title();inside();shop()}
+function inside(){const i=mod(at);$('flip').innerHTML=`<div class="card" style="background:${S[i][1]};border-color:#fff">${card(i)}</div>`;
+for(let j=0;j<10;j++){const b=document.createElement('span');b.className='bit';b.textContent=[S[i][0],'⭐','✨','💡'][j%4];$('flip').append(b)}step=-1;scroll_()}
+function scroll_(){const b=$('in').getBoundingClientRect(),p=Math.min(1,Math.max(0,-b.top/(b.height-innerHeight))),n=Math.min(3,p*4|0),c=$('flip').firstChild;
+c.style.transform=`rotateY(${n*180}deg) rotate(${p*12-6}deg)`;
+document.querySelectorAll('.bit').forEach((e,j)=>{const a=j*.63+p*9,r=130+(j%3)*30;e.style.transform=`translate(${Math.cos(a)*r}px,${Math.sin(a)*r*1.3}px)`});
+if(n!=step){step=n;$('step').textContent=T[L].steps[n];c.firstElementChild.style.opacity=1}
+[...c.children].forEach(x=>x.style.transform=n%2?'scaleX(-1)':'')}
+function shop(){$('grid').innerHTML=S.map((s,i)=>`<div class="tile${i==mod(at)?' on':''}" style="border-color:${s[1]}"><h3>${s[0]} ${nm(i)}</h3><p>${ds(i)}</p></div>`).join('')}
+function reviews(){$('avg').textContent=(R.length?'★ '+(R.reduce((a,r)=>a+r.s,0)/R.length).toFixed(1)+' / 5 ('+R.length+')':T[L].none);
+$('list').textContent='';R.slice(-5).reverse().forEach(r=>{const d=document.createElement('div');d.className='rev';d.textContent='★'.repeat(r.s)+' '+r.n+', '+nm(r.v)+': '+r.t;$('list').append(d)})}
+function paint(){const t=T[L];document.documentElement.lang=L;document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t[e.dataset.k]);
+$('lang').textContent=L=='hi'?'English':'हिंदी';$('go').textContent=t.go;$('send').textContent=t.send;$('nm').placeholder=t.nm;$('tx').placeholder=t.tx;
+$('sv').innerHTML=S.map((s,i)=>`<option value="${i}">${nm(i)}</option>`).join('');
+$('tg').innerHTML=t.tr.map(x=>`<div class="tile" style="border-color:var(--f)"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');arc();title();inside();shop();reviews()}
+for(let i=1;i<=5;i++){const b=document.createElement('button');b.textContent='★';b.setAttribute('aria-label',i+' star');b.onclick=()=>{stars=i;[...$('stars').children].forEach((x,j)=>x.classList.toggle('on',j<i))};$('stars').append(b)}
+$('send').onclick=()=>{const n=$('nm').value.trim();if(!n||!stars){$('msg').textContent=T[L].need;return}
+const f=new FormData();f.set('_csrf',C);f.set('name',n);f.set('stars',stars);f.set('service',$('sv').value);f.set('text',$('tx').value.trim());
+fetch('/rate',{method:'POST',body:f}).then(r=>{if(!r.ok)throw 0;location.hash='rate';location.reload()}).catch(()=>$('msg').textContent='Error / दोबारा कोशिश करो')};
+let x0=null;$('arc').onpointerdown=e=>x0=e.clientX;addEventListener('pointerup',e=>{if(x0!==null&&Math.abs(e.clientX-x0)>40)move(e.clientX<x0?1:-1);x0=null});
+$('next').onclick=()=>move(1);$('prev').onclick=()=>move(-1);$('go').onclick=()=>$('in').scrollIntoView({behavior:'smooth'});
+$('lang').onclick=()=>{L=L=='hi'?'en':'hi';localStorage.lang=L;paint()};addEventListener('scroll',scroll_,{passive:true});addEventListener('resize',arc);paint();
+</script></body></html>
